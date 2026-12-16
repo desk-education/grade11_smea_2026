@@ -1,0 +1,3765 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 11 – 2nd Term SMEA Assessment Analytics (SY 2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <span>Region VII • Division of Cebu City</span>
+          <span>•</span>
+          <span>SY 2026–2027 (2nd Term)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">
+          Grade 11 – 2nd Term SMEA Assessment Analytics
+        </h1>
+        <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mt-1">
+          Don Vicente Rama Memorial National High School <span class="font-normal text-slate-500 dark:text-slate-400">| Macopa Street, Basak Pardo, Cebu City</span>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="exportCsvBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          Export CSV
+        </button>
+
+        <button id="themeToggleBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Actual Total Enrollees Banner (Based on Highest Enrolment in Kasaysayan Tab) -->
+    <section class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 rounded-2xl p-5 sm:p-6 text-white shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur-sm">
+            Official Cohort Baseline • Kasaysayan Tab Peak Enrolment
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">
+            Actual Total Number of Enrollees: <span class="underline decoration-amber-300 decoration-4 underline-offset-4">1,180 Learners</span>
+          </h2>
+          <p class="text-sm text-indigo-100 mt-1 max-w-3xl">
+            Derived from the highest total enrolment recorded in <strong>Pag-aaral ng Kasaysayan at Lipunang Pilipino (KASAYSAYAN)</strong> across all <strong>24 Grade 11 sections</strong> (13 Academics sections and 11 Tech-Pro sections).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-center border border-white/20">
+            <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Total Cohort</div>
+            <div class="text-2xl font-extrabold mt-0.5">1,180</div>
+            <div class="text-[11px] text-indigo-100">24 Sections</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-center border border-white/20">
+            <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Male</div>
+            <div class="text-2xl font-extrabold mt-0.5">591</div>
+            <div class="text-[11px] text-indigo-100">50.08%</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-center border border-white/20">
+            <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Female</div>
+            <div class="text-2xl font-extrabold mt-0.5">589</div>
+            <div class="text-[11px] text-indigo-100">49.92%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Filter & Sort Control Bar -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Track Filter:</span>
+        <button data-cat="ALL" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
+          All Subjects (21)
+        </button>
+        <button data-cat="Core" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Core (6)
+        </button>
+        <button data-cat="Academic Elective" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Academic Elective (6)
+        </button>
+        <button data-cat="Tech-Pro" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Tech-Pro (9)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sort By:</label>
+          <select id="sortSelect" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm px-3 py-1.5 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="default">Workbook Order</option>
+            <option value="pass_desc">Pass Rate (High → Low)</option>
+            <option value="pass_asc">Pass Rate (Low → High / Risk)</option>
+            <option value="adv_desc">Advancing Mastery % (High → Low)</option>
+            <option value="enr_desc">Total Enrolment (High → Low)</option>
+            <option value="enc_asc">Encoding Rate (Low → High / Gaps)</option>
+          </select>
+        </div>
+
+        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+          <button id="modePctBtn" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition">
+            % Share
+          </button>
+          <button id="modeCntBtn" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-400 transition">
+            Headcount
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Actual Cohort Enrollees</div>
+        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">1,180</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kasaysayan Peak (591M / 589F)</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Filtered Graded Entries</div>
+        <div id="kpiGraded" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">–</div>
+        <div id="kpiGradedSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">–</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall Pass Rate (≥75)</div>
+        <div id="kpiPassRate" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">–</div>
+        <div id="kpiPassSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">–</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Advancing Mastery (90–100)</div>
+        <div id="kpiAdvRate" class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">–</div>
+        <div id="kpiAdvSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">–</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Intervention Needed (&lt;75)</div>
+        <div id="kpiRiskCount" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">–</div>
+        <div id="kpiRiskSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">–</div>
+      </div>
+    </section>
+
+    <!-- Primary Charts Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Stacked Horizontal Bar Chart -->
+      <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Proficiency Tier Distribution by Learning Area</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Click any bar to inspect gender breakdown, section-by-section scores, and SMEA action flags</p>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 self-start">
+            Interactive Chart
+          </span>
+        </div>
+        <div class="relative flex-1 min-h-[540px]">
+          <canvas id="proficiencyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Aggregate Tier Doughnut & Encoding Summary -->
+      <div class="space-y-6 flex flex-col">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex-1 flex flex-col">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Filtered Aggregate Tier Share</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Combined distribution across selected learning areas</p>
+          <div class="relative flex-1 min-h-[250px] flex items-center justify-center">
+            <canvas id="doughnutChart"></canvas>
+          </div>
+          <div id="doughnutLegend" class="mt-4 grid grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <div class="bg-amber-50 dark:bg-amber-950/30 rounded-2xl p-5 border border-amber-200 dark:border-amber-800/60">
+          <h4 class="text-sm font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+            <span>⚠️</span> SMEA Data Validation Highlights
+          </h4>
+          <ul class="mt-2.5 space-y-2 text-xs text-amber-800 dark:text-amber-200/90 leading-relaxed">
+            <li><strong>Actual Enrollee Baseline:</strong> <strong>1,180 students</strong> (591M / 589F) from peak enrolment in <em>Kasaysayan</em>.</li>
+            <li><strong>Unencoded Gaps:</strong> <em>Life &amp; Career</em> (607 ungraded), <em>Eff. Comm</em> (378 ungraded), <em>Gen Sci</em> (270 ungraded), and <em>BPP</em> (111 enrolled, 0 graded).</li>
+            <li><strong>Headcount Overages:</strong> <em>Phil Gov</em> (+12 over enrolment), <em>Kasaysayan</em> Acad 3 (+11), and <em>Illustration</em> (+1).</li>
+            <li><strong>Urgent Remediation:</strong> <em>MMAW</em> has a <strong>33.33%</strong> pass rate (38/57 Developing).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enrolment vs Graded Count Chart -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Enrolment vs. Graded Student Count (Encoding Completeness Audit)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Compares reported enrolment against graded counts; highlights unencoded submissions (amber/red) and headcount overages (purple)</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+          <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Enrolled</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Graded ≥90%</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Encoding Gap (&lt;90%)</span>
+          <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">Headcount Overage (&gt;100%)</span>
+        </div>
+      </div>
+      <div class="relative h-[340px]">
+        <canvas id="encodingChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Searchable & Clickable Master Data Matrix -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Complete Learning Area Assessment Matrix</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Click any row to open the Section-by-Section Subject Inspector Drawer</p>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search learning area or tab..." class="w-full sm:w-64 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+              <th class="py-3 px-4 font-bold">Learning Area</th>
+              <th class="py-3 px-3 font-bold">Track</th>
+              <th class="py-3 px-3 font-bold text-center">Secs</th>
+              <th class="py-3 px-3 font-bold text-right">Enrolled (M/F)</th>
+              <th class="py-3 px-3 font-bold text-right">Graded</th>
+              <th class="py-3 px-3 font-bold text-right text-blue-600 dark:text-blue-400">Adv (90-100)</th>
+              <th class="py-3 px-3 font-bold text-right text-emerald-600 dark:text-emerald-400">Ben (80-89)</th>
+              <th class="py-3 px-3 font-bold text-right text-amber-600 dark:text-amber-400">Con (75-79)</th>
+              <th class="py-3 px-3 font-bold text-right text-orange-600 dark:text-orange-400">Dev (65-74)</th>
+              <th class="py-3 px-3 font-bold text-right text-rose-600 dark:text-rose-400">Eme (0-64)</th>
+              <th class="py-3 px-3 font-bold text-right">Pass Rate</th>
+              <th class="py-3 px-4 font-bold text-right">Encoded %</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Official Signatories Section -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Official SMEA Report Signatories</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Don Vicente Rama Memorial National High School • Macopa Street, Basak Pardo, Cebu City</p>
+        </div>
+        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">SY 2026–2027 • 2nd Term</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">Prepared by:</div>
+          <div class="border-b border-slate-400 dark:border-slate-600 w-64 mb-1.5"></div>
+          <div class="text-base font-extrabold text-slate-900 dark:text-white">Mhuddy T. Dagatan</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Grade 11 SMEA Coordinator / Teacher</div>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">Approved by:</div>
+          <div class="border-b border-slate-400 dark:border-slate-600 w-64 mb-1.5"></div>
+          <div class="text-base font-extrabold text-slate-900 dark:text-white">Rosemarie O. Novavos, DevEdD</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">School Principal / School Head</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Subject & Section Inspector Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+  <aside id="inspectorDrawer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+      <div>
+        <div id="drawerBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+          Track
+        </div>
+        <h2 id="drawerTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Learning Area</h2>
+        <p id="drawerSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Worksheet Tab</p>
+      </div>
+      <button id="closeDrawerBtn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawerContent" class="p-5 overflow-y-auto custom-scrollbar flex-1 space-y-5"></div>
+  </aside>
+
+  <script>
+    // Complete Uncompressed Dataset (21 Active Learning Areas & 177 Section Records)
+    const subjectsData = [
+  {
+    "sheet": "EFF COMM",
+    "learning_area": "EFFECTIVE COMMUNICATION",
+    "category": "Core",
+    "enr_m": 590,
+    "enr_f": 572,
+    "enr_t": 1162,
+    "adv": 117,
+    "ben": 438,
+    "con": 125,
+    "dev": 96,
+    "eme": 8,
+    "cnt_t": 784,
+    "active_secs": 24,
+    "graded": 784,
+    "passed": 680,
+    "failed": 104,
+    "pass_rate": 86.73,
+    "adv_rate": 14.92,
+    "encoding_rate": 67.47
+  },
+  {
+    "sheet": "MAB KOM",
+    "learning_area": "MABISANG KOMUNIKASYON",
+    "category": "Core",
+    "enr_m": 582,
+    "enr_f": 583,
+    "enr_t": 1149,
+    "adv": 698,
+    "ben": 279,
+    "con": 85,
+    "dev": 14,
+    "eme": 0,
+    "cnt_t": 1076,
+    "active_secs": 24,
+    "graded": 1076,
+    "passed": 1062,
+    "failed": 14,
+    "pass_rate": 98.7,
+    "adv_rate": 64.87,
+    "encoding_rate": 93.65
+  },
+  {
+    "sheet": "GEN MATH",
+    "learning_area": "GENERAL MATHEMATICS",
+    "category": "Core",
+    "enr_m": 567,
+    "enr_f": 570,
+    "enr_t": 1137,
+    "adv": 207,
+    "ben": 535,
+    "con": 271,
+    "dev": 53,
+    "eme": 1,
+    "cnt_t": 1067,
+    "active_secs": 24,
+    "graded": 1067,
+    "passed": 1013,
+    "failed": 54,
+    "pass_rate": 94.94,
+    "adv_rate": 19.4,
+    "encoding_rate": 93.84
+  },
+  {
+    "sheet": "GEN SCI",
+    "learning_area": "GENERAL SCIENCES",
+    "category": "Core",
+    "enr_m": 481,
+    "enr_f": 505,
+    "enr_t": 986,
+    "adv": 205,
+    "ben": 368,
+    "con": 100,
+    "dev": 43,
+    "eme": 0,
+    "cnt_t": 716,
+    "active_secs": 21,
+    "graded": 716,
+    "passed": 673,
+    "failed": 43,
+    "pass_rate": 93.99,
+    "adv_rate": 28.63,
+    "encoding_rate": 72.62
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "learning_area": "PAG-AARAL NG KASAYSAYAN AT LIPUNANG PILIPINO",
+    "category": "Core",
+    "enr_m": 591,
+    "enr_f": 589,
+    "enr_t": 1180,
+    "adv": 400,
+    "ben": 434,
+    "con": 198,
+    "dev": 64,
+    "eme": 7,
+    "cnt_t": 1103,
+    "active_secs": 24,
+    "graded": 1103,
+    "passed": 1032,
+    "failed": 71,
+    "pass_rate": 93.56,
+    "adv_rate": 36.26,
+    "encoding_rate": 93.47
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "learning_area": "LIFE AND CAREER SKILLS",
+    "category": "Core",
+    "enr_m": 570,
+    "enr_f": 525,
+    "enr_t": 1095,
+    "adv": 296,
+    "ben": 145,
+    "con": 26,
+    "dev": 19,
+    "eme": 2,
+    "cnt_t": 488,
+    "active_secs": 23,
+    "graded": 488,
+    "passed": 467,
+    "failed": 21,
+    "pass_rate": 95.7,
+    "adv_rate": 60.66,
+    "encoding_rate": 44.57
+  },
+  {
+    "sheet": "IOM",
+    "learning_area": "Introduction to Organization and Management",
+    "category": "Academic Elective",
+    "enr_m": 36,
+    "enr_f": 71,
+    "enr_t": 107,
+    "adv": 8,
+    "ben": 89,
+    "con": 10,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 107,
+    "active_secs": 2,
+    "graded": 107,
+    "passed": 107,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "adv_rate": 7.48,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "PRE-CALCULUS",
+    "learning_area": "PRE-CALCULUS",
+    "category": "Academic Elective",
+    "enr_m": 72,
+    "enr_f": 29,
+    "enr_t": 101,
+    "adv": 7,
+    "ben": 76,
+    "con": 17,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 100,
+    "active_secs": 2,
+    "graded": 100,
+    "passed": 100,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "adv_rate": 7.0,
+    "encoding_rate": 99.01
+  },
+  {
+    "sheet": "BIOLOGY 1",
+    "learning_area": "EARTH AND SPACE SCIENCE 1",
+    "category": "Academic Elective",
+    "enr_m": 10,
+    "enr_f": 39,
+    "enr_t": 49,
+    "adv": 33,
+    "ben": 12,
+    "con": 3,
+    "dev": 1,
+    "eme": 0,
+    "cnt_t": 49,
+    "active_secs": 1,
+    "graded": 49,
+    "passed": 48,
+    "failed": 1,
+    "pass_rate": 97.96,
+    "adv_rate": 67.35,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "CHEM 1",
+    "learning_area": "CHEMISTRY 1",
+    "category": "Academic Elective",
+    "enr_m": 13,
+    "enr_f": 40,
+    "enr_t": 53,
+    "adv": 17,
+    "ben": 35,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 53,
+    "active_secs": 1,
+    "graded": 53,
+    "passed": 53,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "adv_rate": 32.08,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "PHIL GOV",
+    "learning_area": "Introduction to the Philosophy of the Human Person",
+    "category": "Academic Elective",
+    "enr_m": 65,
+    "enr_f": 135,
+    "enr_t": 187,
+    "adv": 68,
+    "ben": 118,
+    "con": 11,
+    "dev": 2,
+    "eme": 0,
+    "cnt_t": 199,
+    "active_secs": 5,
+    "graded": 199,
+    "passed": 197,
+    "failed": 2,
+    "pass_rate": 98.99,
+    "adv_rate": 34.17,
+    "encoding_rate": 106.42
+  },
+  {
+    "sheet": "CREATIVE INDUSTRIES",
+    "learning_area": "CREATIVE INDUSTRIES - VISUAL ARTS",
+    "category": "Academic Elective",
+    "enr_m": 16,
+    "enr_f": 31,
+    "enr_t": 47,
+    "adv": 42,
+    "ben": 4,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 47,
+    "active_secs": 1,
+    "graded": 47,
+    "passed": 47,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "adv_rate": 89.36,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "BAKERY",
+    "learning_area": "BAKERY OPERATIONS",
+    "category": "Tech-Pro",
+    "enr_m": 24,
+    "enr_f": 30,
+    "enr_t": 54,
+    "adv": 50,
+    "ben": 4,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 54,
+    "active_secs": 2,
+    "graded": 54,
+    "passed": 54,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "adv_rate": 92.59,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "FBS",
+    "learning_area": "FOOD AND BEVERAGE OPERATION",
+    "category": "Tech-Pro",
+    "enr_m": 29,
+    "enr_f": 25,
+    "enr_t": 54,
+    "adv": 18,
+    "ben": 35,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 54,
+    "active_secs": 2,
+    "graded": 54,
+    "passed": 54,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "adv_rate": 33.33,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "HK",
+    "learning_area": "HOTEL OPERATIONS (HOUSEKEEPING SERVICES)",
+    "category": "Tech-Pro",
+    "enr_m": 28,
+    "enr_f": 49,
+    "enr_t": 77,
+    "adv": 33,
+    "ben": 28,
+    "con": 13,
+    "dev": 0,
+    "eme": 1,
+    "cnt_t": 75,
+    "active_secs": 3,
+    "graded": 75,
+    "passed": 74,
+    "failed": 1,
+    "pass_rate": 98.67,
+    "adv_rate": 44.0,
+    "encoding_rate": 97.4
+  },
+  {
+    "sheet": "FOS",
+    "learning_area": "HOTEL OPERATIONS (FRONT OFFICE SERVICES)",
+    "category": "Tech-Pro",
+    "enr_m": 68,
+    "enr_f": 43,
+    "enr_t": 111,
+    "adv": 53,
+    "ben": 31,
+    "con": 19,
+    "dev": 2,
+    "eme": 0,
+    "cnt_t": 105,
+    "active_secs": 4,
+    "graded": 105,
+    "passed": 103,
+    "failed": 2,
+    "pass_rate": 98.1,
+    "adv_rate": 50.48,
+    "encoding_rate": 94.59
+  },
+  {
+    "sheet": "BPP",
+    "learning_area": "BPP",
+    "category": "Tech-Pro",
+    "enr_m": 68,
+    "enr_f": 43,
+    "enr_t": 111,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "cnt_t": 0,
+    "active_secs": 4,
+    "graded": 0,
+    "passed": 0,
+    "failed": 0,
+    "pass_rate": 0.0,
+    "adv_rate": 0.0,
+    "encoding_rate": 0.0
+  },
+  {
+    "sheet": "MMAW",
+    "learning_area": "MANUAL METAL ARC WELDING",
+    "category": "Tech-Pro",
+    "enr_m": 57,
+    "enr_f": 0,
+    "enr_t": 57,
+    "adv": 0,
+    "ben": 18,
+    "con": 1,
+    "dev": 38,
+    "eme": 0,
+    "cnt_t": 57,
+    "active_secs": 2,
+    "graded": 57,
+    "passed": 19,
+    "failed": 38,
+    "pass_rate": 33.33,
+    "adv_rate": 0.0,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "GARMENTS",
+    "learning_area": "GARMENTS ARTISANRY",
+    "category": "Tech-Pro",
+    "enr_m": 9,
+    "enr_f": 14,
+    "enr_t": 23,
+    "adv": 7,
+    "ben": 11,
+    "con": 3,
+    "dev": 2,
+    "eme": 0,
+    "cnt_t": 23,
+    "active_secs": 2,
+    "graded": 23,
+    "passed": 21,
+    "failed": 2,
+    "pass_rate": 91.3,
+    "adv_rate": 30.43,
+    "encoding_rate": 100.0
+  },
+  {
+    "sheet": "EPAS",
+    "learning_area": "ELECTRONIC PRODUCTS ASSEMBLY AND SERVICING",
+    "category": "Tech-Pro",
+    "enr_m": 68,
+    "enr_f": 0,
+    "enr_t": 68,
+    "adv": 10,
+    "ben": 47,
+    "con": 8,
+    "dev": 1,
+    "eme": 0,
+    "cnt_t": 66,
+    "active_secs": 2,
+    "graded": 66,
+    "passed": 65,
+    "failed": 1,
+    "pass_rate": 98.48,
+    "adv_rate": 15.15,
+    "encoding_rate": 97.06
+  },
+  {
+    "sheet": "ILLUSTRATION",
+    "learning_area": "ILLUSTRATION",
+    "category": "Tech-Pro",
+    "enr_m": 61,
+    "enr_f": 26,
+    "enr_t": 87,
+    "adv": 25,
+    "ben": 50,
+    "con": 11,
+    "dev": 2,
+    "eme": 0,
+    "cnt_t": 88,
+    "active_secs": 4,
+    "graded": 88,
+    "passed": 86,
+    "failed": 2,
+    "pass_rate": 97.73,
+    "adv_rate": 28.41,
+    "encoding_rate": 101.15
+  }
+];
+
+    const sectionsData = [
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 55,
+    "graded": 46,
+    "adv": 0,
+    "ben": 37,
+    "con": 9,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 52,
+    "graded": 39,
+    "adv": 0,
+    "ben": 36,
+    "con": 3,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 52,
+    "graded": 43,
+    "adv": 0,
+    "ben": 30,
+    "con": 12,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.7
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 4",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 53,
+    "graded": 23,
+    "adv": 0,
+    "ben": 23,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 40,
+    "graded": 33,
+    "adv": 0,
+    "ben": 33,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 43,
+    "graded": 34,
+    "adv": 0,
+    "ben": 28,
+    "con": 6,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 47,
+    "graded": 33,
+    "adv": 0,
+    "ben": 32,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 39,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 42,
+    "ben": 7,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 51,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "JEFFREY R. DEJOS",
+    "enr_t": 36,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 12",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 51,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "SARAH M. DELIMA",
+    "enr_t": 40,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 59,
+    "graded": 59,
+    "adv": 6,
+    "ben": 32,
+    "con": 15,
+    "dev": 6,
+    "eme": 0,
+    "pass_rate": 89.8
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 51,
+    "graded": 50,
+    "adv": 10,
+    "ben": 18,
+    "con": 10,
+    "dev": 11,
+    "eme": 1,
+    "pass_rate": 76.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "JEFFREY R. DEJOS",
+    "enr_t": 57,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 62,
+    "graded": 60,
+    "adv": 7,
+    "ben": 28,
+    "con": 8,
+    "dev": 16,
+    "eme": 1,
+    "pass_rate": 71.7
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 43,
+    "graded": 42,
+    "adv": 3,
+    "ben": 22,
+    "con": 8,
+    "dev": 9,
+    "eme": 0,
+    "pass_rate": 78.6
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 51,
+    "graded": 51,
+    "adv": 4,
+    "ben": 12,
+    "con": 19,
+    "dev": 11,
+    "eme": 5,
+    "pass_rate": 68.6
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 52,
+    "graded": 53,
+    "adv": 4,
+    "ben": 17,
+    "con": 7,
+    "dev": 24,
+    "eme": 1,
+    "pass_rate": 52.8
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 51,
+    "graded": 48,
+    "adv": 16,
+    "ben": 30,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 50,
+    "graded": 49,
+    "adv": 9,
+    "ben": 26,
+    "con": 6,
+    "dev": 8,
+    "eme": 0,
+    "pass_rate": 83.7
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 46,
+    "graded": 43,
+    "adv": 9,
+    "ben": 19,
+    "con": 9,
+    "dev": 6,
+    "eme": 0,
+    "pass_rate": 86.0
+  },
+  {
+    "sheet": "EFF COMM",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 32,
+    "graded": 29,
+    "adv": 7,
+    "ben": 8,
+    "con": 10,
+    "dev": 4,
+    "eme": 0,
+    "pass_rate": 86.2
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 55,
+    "graded": 34,
+    "adv": 34,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 52,
+    "graded": 52,
+    "adv": 52,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 52,
+    "graded": 52,
+    "adv": 44,
+    "ben": 8,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 4",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 56,
+    "graded": 56,
+    "adv": 56,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 40,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 43,
+    "graded": 43,
+    "adv": 43,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 47,
+    "graded": 47,
+    "adv": 47,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 39,
+    "graded": 41,
+    "adv": 41,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "CONSUELO M. BIASON",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 48,
+    "ben": 1,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 51,
+    "graded": 49,
+    "adv": 49,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "EAMAR A. ABADIA",
+    "enr_t": 38,
+    "graded": 38,
+    "adv": 38,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 12",
+    "track": "Academics",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 51,
+    "graded": 48,
+    "adv": 37,
+    "ben": 10,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "Unassigned",
+    "enr_t": 43,
+    "graded": 43,
+    "adv": 43,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "AIRA A. SINADJAN",
+    "enr_t": 59,
+    "graded": 58,
+    "adv": 25,
+    "ben": 33,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 49,
+    "graded": 51,
+    "adv": 8,
+    "ben": 25,
+    "con": 18,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 53,
+    "graded": 22,
+    "adv": 6,
+    "ben": 13,
+    "con": 3,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 60,
+    "graded": 60,
+    "adv": 11,
+    "ben": 33,
+    "con": 7,
+    "dev": 9,
+    "eme": 0,
+    "pass_rate": 85.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 45,
+    "graded": 35,
+    "adv": 3,
+    "ben": 25,
+    "con": 7,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 46,
+    "graded": 35,
+    "adv": 2,
+    "ben": 13,
+    "con": 20,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 52,
+    "graded": 54,
+    "adv": 8,
+    "ben": 26,
+    "con": 19,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.1
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 19,
+    "ben": 27,
+    "con": 1,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 95.9
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 48,
+    "graded": 48,
+    "adv": 24,
+    "ben": 23,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 43,
+    "graded": 43,
+    "adv": 13,
+    "ben": 29,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "MAB KOM",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "MARGIE D. BASALO",
+    "enr_t": 29,
+    "graded": 29,
+    "adv": 7,
+    "ben": 13,
+    "con": 7,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 93.1
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "ROSFEL T. YLAYA",
+    "enr_t": 55,
+    "graded": 55,
+    "adv": 13,
+    "ben": 38,
+    "con": 4,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "JEFFREY S. VIBAR",
+    "enr_t": 49,
+    "graded": 51,
+    "adv": 16,
+    "ben": 33,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "ROSFEL T. YLAYA",
+    "enr_t": 52,
+    "graded": 50,
+    "adv": 12,
+    "ben": 31,
+    "con": 6,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 4",
+    "track": "Academics",
+    "teacher": "AMBROSIA D. MONTALBAN",
+    "enr_t": 53,
+    "graded": 53,
+    "adv": 16,
+    "ben": 27,
+    "con": 10,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "AMBROSIA D. MONTALBAN",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 9,
+    "ben": 27,
+    "con": 4,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "AMBROSIA D. MONTALBAN",
+    "enr_t": 42,
+    "graded": 42,
+    "adv": 14,
+    "ben": 26,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "JEFFREY S. VIBAR",
+    "enr_t": 47,
+    "graded": 47,
+    "adv": 13,
+    "ben": 30,
+    "con": 3,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.9
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "ROSFEL T. YLAYA",
+    "enr_t": 39,
+    "graded": 41,
+    "adv": 10,
+    "ben": 26,
+    "con": 4,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.6
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "AMBROSIA D. MONTALBAN",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 19,
+    "ben": 22,
+    "con": 8,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "JEFFREY S. VIBAR",
+    "enr_t": 50,
+    "graded": 50,
+    "adv": 38,
+    "ben": 10,
+    "con": 1,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "ROGELIO O. SION JR.",
+    "enr_t": 37,
+    "graded": 37,
+    "adv": 1,
+    "ben": 33,
+    "con": 1,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 94.6
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 12",
+    "track": "Academics",
+    "teacher": "ROGELIO O. SION JR.",
+    "enr_t": 51,
+    "graded": 51,
+    "adv": 4,
+    "ben": 30,
+    "con": 10,
+    "dev": 7,
+    "eme": 0,
+    "pass_rate": 86.3
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "AMBROSIA D. MONTALBAN",
+    "enr_t": 39,
+    "graded": 39,
+    "adv": 17,
+    "ben": 14,
+    "con": 8,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "ROSFEL T. YLAYA",
+    "enr_t": 59,
+    "graded": 41,
+    "adv": 10,
+    "ben": 26,
+    "con": 4,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.6
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "JEFFREY S. VIBAR",
+    "enr_t": 53,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "AIME M. PLADIAS",
+    "enr_t": 53,
+    "graded": 53,
+    "adv": 3,
+    "ben": 13,
+    "con": 31,
+    "dev": 6,
+    "eme": 0,
+    "pass_rate": 88.7
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "MARIA LUCEL C. BENITEZ",
+    "enr_t": 57,
+    "graded": 57,
+    "adv": 0,
+    "ben": 24,
+    "con": 32,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.2
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "AIME M. PLADIAS",
+    "enr_t": 39,
+    "graded": 39,
+    "adv": 3,
+    "ben": 19,
+    "con": 10,
+    "dev": 7,
+    "eme": 0,
+    "pass_rate": 82.1
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "AIME M. PLADIAS",
+    "enr_t": 46,
+    "graded": 46,
+    "adv": 1,
+    "ben": 12,
+    "con": 26,
+    "dev": 7,
+    "eme": 0,
+    "pass_rate": 84.8
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "AIME M. PLADIAS",
+    "enr_t": 53,
+    "graded": 52,
+    "adv": 2,
+    "ben": 23,
+    "con": 22,
+    "dev": 5,
+    "eme": 0,
+    "pass_rate": 90.4
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "MARIA LUCEL C. BENITEZ",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 0,
+    "ben": 23,
+    "con": 25,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.0
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "AIME M. PLADIAS",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 5,
+    "ben": 24,
+    "con": 12,
+    "dev": 8,
+    "eme": 0,
+    "pass_rate": 83.7
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "MARIA LUCEL C. BENITEZ",
+    "enr_t": 46,
+    "graded": 46,
+    "adv": 1,
+    "ben": 13,
+    "con": 27,
+    "dev": 4,
+    "eme": 1,
+    "pass_rate": 89.1
+  },
+  {
+    "sheet": "GEN MATH",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "MARIA LUCEL C. BENITEZ",
+    "enr_t": 30,
+    "graded": 30,
+    "adv": 0,
+    "ben": 11,
+    "con": 19,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "CHONA S. REYES",
+    "enr_t": 55,
+    "graded": 34,
+    "adv": 0,
+    "ben": 34,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "EMILY MAY G. RAPIRAP",
+    "enr_t": 52,
+    "graded": 51,
+    "adv": 29,
+    "ben": 22,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "PATRICK S. ANTES",
+    "enr_t": 52,
+    "graded": 16,
+    "adv": 0,
+    "ben": 16,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 4",
+    "track": "Academics",
+    "teacher": "JOANNE P. LEE",
+    "enr_t": 52,
+    "graded": 51,
+    "adv": 27,
+    "ben": 21,
+    "con": 2,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "EMILY MAY G. RAPIRAP",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 9,
+    "ben": 26,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "PATRICK S. ANTES",
+    "enr_t": 43,
+    "graded": 8,
+    "adv": 0,
+    "ben": 8,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "CYNTHIA VEY CAVAN",
+    "enr_t": 47,
+    "graded": 47,
+    "adv": 24,
+    "ben": 18,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "CYNTHIA VEY CAVAN",
+    "enr_t": 41,
+    "graded": 41,
+    "adv": 11,
+    "ben": 18,
+    "con": 8,
+    "dev": 4,
+    "eme": 0,
+    "pass_rate": 90.2
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "Sheryll Balbanida",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 33,
+    "ben": 14,
+    "con": 1,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "CYNTHIA VEY CAVAN",
+    "enr_t": 50,
+    "graded": 50,
+    "adv": 44,
+    "ben": 5,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "EMILY MAY G. RAPIRAP",
+    "enr_t": 37,
+    "graded": 39,
+    "adv": 3,
+    "ben": 30,
+    "con": 5,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.4
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 12",
+    "track": "Academics",
+    "teacher": "JOSE B. SECULA, JR.",
+    "enr_t": 51,
+    "graded": 51,
+    "adv": 5,
+    "ben": 29,
+    "con": 10,
+    "dev": 7,
+    "eme": 0,
+    "pass_rate": 86.3
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "JOSE B. SECULA, JR.",
+    "enr_t": 39,
+    "graded": 39,
+    "adv": 11,
+    "ben": 23,
+    "con": 4,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.4
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "CHERILYN LOON",
+    "enr_t": 60,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "CHERILYN LOON",
+    "enr_t": 43,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "CYNTHIA VEY CAVAN",
+    "enr_t": 46,
+    "graded": 46,
+    "adv": 2,
+    "ben": 20,
+    "con": 14,
+    "dev": 10,
+    "eme": 0,
+    "pass_rate": 78.3
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "CYNTHIA VEY CAVAN",
+    "enr_t": 53,
+    "graded": 38,
+    "adv": 7,
+    "ben": 17,
+    "con": 14,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "JOSE B. SECULA, JR.",
+    "enr_t": 49,
+    "graded": 48,
+    "adv": 0,
+    "ben": 29,
+    "con": 12,
+    "dev": 7,
+    "eme": 0,
+    "pass_rate": 85.4
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "JOSE B. SECULA, JR.",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 0,
+    "ben": 19,
+    "con": 19,
+    "dev": 11,
+    "eme": 0,
+    "pass_rate": 77.6
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "CHERILYN LOON",
+    "enr_t": 46,
+    "graded": 19,
+    "adv": 0,
+    "ben": 19,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GEN SCI",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "MALYNN T. RODRIGUEZ",
+    "enr_t": 32,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "Jamaica M. Ola-a",
+    "enr_t": 55,
+    "graded": 55,
+    "adv": 31,
+    "ben": 24,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "Ariane Jade G. Buligao",
+    "enr_t": 52,
+    "graded": 51,
+    "adv": 10,
+    "ben": 35,
+    "con": 6,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "Ariane Jade G. Buligao",
+    "enr_t": 52,
+    "graded": 63,
+    "adv": 12,
+    "ben": 24,
+    "con": 15,
+    "dev": 12,
+    "eme": 0,
+    "pass_rate": 81.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 4",
+    "track": "Academics",
+    "teacher": "Ariane Jade G. Buligao",
+    "enr_t": 53,
+    "graded": 53,
+    "adv": 33,
+    "ben": 18,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "ANALIN G. GOZON",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 29,
+    "ben": 9,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "MARISSA Y. NAILON",
+    "enr_t": 42,
+    "graded": 42,
+    "adv": 34,
+    "ben": 8,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "ANALIN GOZON",
+    "enr_t": 47,
+    "graded": 45,
+    "adv": 30,
+    "ben": 14,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "CHARMAINE O. GENTALLAN",
+    "enr_t": 39,
+    "graded": 40,
+    "adv": 22,
+    "ben": 15,
+    "con": 3,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "CHARMAINE O. GENTALLAN",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 31,
+    "ben": 16,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "SHIELLA H. NACORDA",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 44,
+    "ben": 5,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "ANALIN GOZON",
+    "enr_t": 38,
+    "graded": 36,
+    "adv": 17,
+    "ben": 18,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 12",
+    "track": "Academics",
+    "teacher": "ANALIN GOZON",
+    "enr_t": 51,
+    "graded": 46,
+    "adv": 19,
+    "ben": 24,
+    "con": 3,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "ANALIN GOZON",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 37,
+    "ben": 3,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "Ariane Jade G. Buligao",
+    "enr_t": 59,
+    "graded": 57,
+    "adv": 0,
+    "ben": 13,
+    "con": 40,
+    "dev": 4,
+    "eme": 0,
+    "pass_rate": 93.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "ANALIN GOZON",
+    "enr_t": 50,
+    "graded": 50,
+    "adv": 13,
+    "ben": 13,
+    "con": 3,
+    "dev": 21,
+    "eme": 0,
+    "pass_rate": 58.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "SHIELLA H. NACORDA",
+    "enr_t": 58,
+    "graded": 63,
+    "adv": 1,
+    "ben": 44,
+    "con": 13,
+    "dev": 5,
+    "eme": 0,
+    "pass_rate": 92.1
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "CHARMAINE O. GENTALLAN",
+    "enr_t": 61,
+    "graded": 62,
+    "adv": 7,
+    "ben": 25,
+    "con": 24,
+    "dev": 5,
+    "eme": 1,
+    "pass_rate": 90.3
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "Jamaica M. Ola-a",
+    "enr_t": 43,
+    "graded": 37,
+    "adv": 8,
+    "ben": 23,
+    "con": 6,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "Ariane Jade G. Buligao",
+    "enr_t": 52,
+    "graded": 50,
+    "adv": 0,
+    "ben": 7,
+    "con": 37,
+    "dev": 2,
+    "eme": 4,
+    "pass_rate": 88.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "SHIELLA H. NACORDA",
+    "enr_t": 58,
+    "graded": 53,
+    "adv": 2,
+    "ben": 34,
+    "con": 13,
+    "dev": 2,
+    "eme": 2,
+    "pass_rate": 92.5
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "Jamaica M. Ola-a",
+    "enr_t": 51,
+    "graded": 48,
+    "adv": 18,
+    "ben": 29,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "Jamaica M. Ola-a",
+    "enr_t": 51,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "CHARMAINE O. GENTALLAN",
+    "enr_t": 49,
+    "graded": 45,
+    "adv": 2,
+    "ben": 28,
+    "con": 12,
+    "dev": 3,
+    "eme": 0,
+    "pass_rate": 93.3
+  },
+  {
+    "sheet": "KASAYSAYAN",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "Ariane Jade G. Buligao",
+    "enr_t": 41,
+    "graded": 29,
+    "adv": 0,
+    "ben": 5,
+    "con": 14,
+    "dev": 10,
+    "eme": 0,
+    "pass_rate": 65.5
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "JOLIE ANN CARTUCIANO",
+    "enr_t": 54,
+    "graded": 55,
+    "adv": 25,
+    "ben": 25,
+    "con": 3,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 96.4
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "JOLIE ANN CARTUCIANO",
+    "enr_t": 52,
+    "graded": 31,
+    "adv": 29,
+    "ben": 1,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "JOLIE ANN CARTUCIANO",
+    "enr_t": 52,
+    "graded": 50,
+    "adv": 18,
+    "ben": 27,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "JAIRA LEA C. JABEL",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 35,
+    "ben": 5,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "ROSALIE D. PAUL",
+    "enr_t": 43,
+    "graded": 43,
+    "adv": 30,
+    "ben": 12,
+    "con": 0,
+    "dev": 0,
+    "eme": 1,
+    "pass_rate": 97.7
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "MYRA B. MANCIO",
+    "enr_t": 47,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "JESSA P. PADAYOGDOG",
+    "enr_t": 39,
+    "graded": 41,
+    "adv": 20,
+    "ben": 21,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "JULIETO Y. GODINEZ",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 47,
+    "ben": 2,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "JESSA P. PADAYOGDOG",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 48,
+    "ben": 1,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "JESSA P. PADAYOGDOG",
+    "enr_t": 37,
+    "graded": 37,
+    "adv": 30,
+    "ben": 7,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 12",
+    "track": "Academics",
+    "teacher": "JEFFREY  R. DEJOS",
+    "enr_t": 51,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "JEFFREY  R. DEJOS",
+    "enr_t": 35,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "JEFFREY R. DEJOS",
+    "enr_t": 59,
+    "graded": 1,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "JEFFREY R. DEJOS",
+    "enr_t": 52,
+    "graded": 2,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "JUSCEL C. ABAD",
+    "enr_t": 53,
+    "graded": 53,
+    "adv": 12,
+    "ben": 30,
+    "con": 11,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "JEFFREY R. DEJOS",
+    "enr_t": 64,
+    "graded": 1,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 1,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "MARY JEAN N. APAS",
+    "enr_t": 42,
+    "graded": 2,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "MARY JEAN N. APAS",
+    "enr_t": 48,
+    "graded": 1,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "MARY JEAN N. APAS",
+    "enr_t": 52,
+    "graded": 4,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 4,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "MARY JEAN N. APAS",
+    "enr_t": 49,
+    "graded": 2,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "MYRA B. MANCIO",
+    "enr_t": 50,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "MARY JEAN N. APAS",
+    "enr_t": 46,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "LIFE & CAREER",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "ROSALIE D. PAUL",
+    "enr_t": 32,
+    "graded": 27,
+    "adv": 2,
+    "ben": 14,
+    "con": 6,
+    "dev": 5,
+    "eme": 0,
+    "pass_rate": 81.5
+  },
+  {
+    "sheet": "IOM",
+    "section": "ACADEMICS 1",
+    "track": "Academics",
+    "teacher": "NEREME T. OLIVA",
+    "enr_t": 55,
+    "graded": 55,
+    "adv": 4,
+    "ben": 46,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "IOM",
+    "section": "ACADEMICS 3",
+    "track": "Academics",
+    "teacher": "NEREME T. OLIVA",
+    "enr_t": 52,
+    "graded": 52,
+    "adv": 4,
+    "ben": 43,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "PRE-CALCULUS",
+    "section": "ACADEMICS 2",
+    "track": "Academics",
+    "teacher": "ROGELIO O. SION JR.",
+    "enr_t": 51,
+    "graded": 51,
+    "adv": 3,
+    "ben": 32,
+    "con": 16,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "PRE-CALCULUS",
+    "section": "ACADEMICS 10",
+    "track": "Academics",
+    "teacher": "ROGELIO O. SION JR.",
+    "enr_t": 50,
+    "graded": 49,
+    "adv": 4,
+    "ben": 44,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "BIOLOGY 1",
+    "section": "ACADEMICS 9",
+    "track": "Academics",
+    "teacher": "Unassigned",
+    "enr_t": 49,
+    "graded": 49,
+    "adv": 33,
+    "ben": 12,
+    "con": 3,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 98.0
+  },
+  {
+    "sheet": "CHEM 1",
+    "section": "ACADEMICS 4",
+    "track": "Academics",
+    "teacher": "PATRICK S. ANTES",
+    "enr_t": 53,
+    "graded": 53,
+    "adv": 17,
+    "ben": 35,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "PHIL GOV",
+    "section": "ACADEMICS 5",
+    "track": "Academics",
+    "teacher": "Jamaica M. Ola-a",
+    "enr_t": 40,
+    "graded": 40,
+    "adv": 29,
+    "ben": 11,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "PHIL GOV",
+    "section": "ACADEMICS 6",
+    "track": "Academics",
+    "teacher": "RONALDO I. RUIZ JR.",
+    "enr_t": 43,
+    "graded": 43,
+    "adv": 6,
+    "ben": 34,
+    "con": 2,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.7
+  },
+  {
+    "sheet": "PHIL GOV",
+    "section": "ACADEMICS 8",
+    "track": "Academics",
+    "teacher": "RONALDO I. RUIZ JR.",
+    "enr_t": 39,
+    "graded": 40,
+    "adv": 6,
+    "ben": 32,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "PHIL GOV",
+    "section": "ACADEMICS 11",
+    "track": "Academics",
+    "teacher": "Jamaica M. Ola-a",
+    "enr_t": 37,
+    "graded": 37,
+    "adv": 23,
+    "ben": 14,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "PHIL GOV",
+    "section": "ACADEMICS 13",
+    "track": "Academics",
+    "teacher": "RONALDO I. RUIZ JR.",
+    "enr_t": 28,
+    "graded": 39,
+    "adv": 4,
+    "ben": 27,
+    "con": 7,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 97.4
+  },
+  {
+    "sheet": "CREATIVE INDUSTRIES",
+    "section": "ACADEMICS 7",
+    "track": "Academics",
+    "teacher": "JULIETO Y. GODINEZ",
+    "enr_t": 47,
+    "graded": 47,
+    "adv": 42,
+    "ben": 4,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "BAKERY",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "Unassigned",
+    "enr_t": 27,
+    "graded": 27,
+    "adv": 23,
+    "ben": 4,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "BAKERY",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "Unassigned",
+    "enr_t": 27,
+    "graded": 27,
+    "adv": 27,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "FBS",
+    "section": "TECH-PRO 1",
+    "track": "Tech-Pro",
+    "teacher": "MYRA B. MANCIO",
+    "enr_t": 30,
+    "graded": 30,
+    "adv": 12,
+    "ben": 18,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "FBS",
+    "section": "TECH-PRO 2",
+    "track": "Tech-Pro",
+    "teacher": "LIEZEL S. NICOR",
+    "enr_t": 24,
+    "graded": 24,
+    "adv": 6,
+    "ben": 17,
+    "con": 1,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "HK",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "Aira A. Sinadjan",
+    "enr_t": 26,
+    "graded": 24,
+    "adv": 14,
+    "ben": 5,
+    "con": 4,
+    "dev": 0,
+    "eme": 1,
+    "pass_rate": 95.8
+  },
+  {
+    "sheet": "HK",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "JAIRA LEA C. JABEL",
+    "enr_t": 27,
+    "graded": 27,
+    "adv": 13,
+    "ben": 11,
+    "con": 3,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "HK",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "JAIRA LEA C. JABEL",
+    "enr_t": 24,
+    "graded": 24,
+    "adv": 6,
+    "ben": 12,
+    "con": 6,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "FOS",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "MYRA B. MANCIO",
+    "enr_t": 28,
+    "graded": 28,
+    "adv": 25,
+    "ben": 3,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "FOS",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "MERECRIS D. VILLAPA\u00d1A",
+    "enr_t": 26,
+    "graded": 24,
+    "adv": 10,
+    "ben": 7,
+    "con": 6,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 95.8
+  },
+  {
+    "sheet": "FOS",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "MERECRIS D. VILLAPA\u00d1A",
+    "enr_t": 26,
+    "graded": 26,
+    "adv": 9,
+    "ben": 12,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "FOS",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "MERECRIS D. VILLAPA\u00d1A",
+    "enr_t": 31,
+    "graded": 27,
+    "adv": 9,
+    "ben": 9,
+    "con": 8,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 96.3
+  },
+  {
+    "sheet": "BPP",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "Unassigned",
+    "enr_t": 28,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "BPP",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "Unassigned",
+    "enr_t": 26,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "BPP",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "Unassigned",
+    "enr_t": 26,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "BPP",
+    "section": "TECH-PRO 11",
+    "track": "Tech-Pro",
+    "teacher": "Unassigned",
+    "enr_t": 31,
+    "graded": 0,
+    "adv": 0,
+    "ben": 0,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 0.0
+  },
+  {
+    "sheet": "MMAW",
+    "section": "TECH-PRO 3",
+    "track": "Tech-Pro",
+    "teacher": "RINGO L. ABADIANO",
+    "enr_t": 29,
+    "graded": 29,
+    "adv": 0,
+    "ben": 10,
+    "con": 1,
+    "dev": 18,
+    "eme": 0,
+    "pass_rate": 37.9
+  },
+  {
+    "sheet": "MMAW",
+    "section": "TECH-PRO 4",
+    "track": "Tech-Pro",
+    "teacher": "RINGO L. ABADIANO",
+    "enr_t": 28,
+    "graded": 28,
+    "adv": 0,
+    "ben": 8,
+    "con": 0,
+    "dev": 20,
+    "eme": 0,
+    "pass_rate": 28.6
+  },
+  {
+    "sheet": "GARMENTS",
+    "section": "TECH-PRO 5",
+    "track": "Tech-Pro",
+    "teacher": "TERESA C. SALVADO",
+    "enr_t": 13,
+    "graded": 13,
+    "adv": 6,
+    "ben": 5,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "GARMENTS",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "JESSA P. PADAYOGDOG",
+    "enr_t": 10,
+    "graded": 10,
+    "adv": 1,
+    "ben": 6,
+    "con": 1,
+    "dev": 2,
+    "eme": 0,
+    "pass_rate": 80.0
+  },
+  {
+    "sheet": "EPAS",
+    "section": "TECH-PRO 6",
+    "track": "Tech-Pro",
+    "teacher": "Mhuddy T. Dagatan",
+    "enr_t": 37,
+    "graded": 36,
+    "adv": 5,
+    "ben": 31,
+    "con": 0,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "EPAS",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "Mhuddy T. Dagatan",
+    "enr_t": 31,
+    "graded": 30,
+    "adv": 5,
+    "ben": 16,
+    "con": 8,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 96.7
+  },
+  {
+    "sheet": "ILLUSTRATION",
+    "section": "TECH-PRO 7",
+    "track": "Tech-Pro",
+    "teacher": "LILIBETH S. DEGULACION",
+    "enr_t": 22,
+    "graded": 23,
+    "adv": 11,
+    "ben": 7,
+    "con": 5,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "ILLUSTRATION",
+    "section": "TECH-PRO 8",
+    "track": "Tech-Pro",
+    "teacher": "Raymund N. Alino",
+    "enr_t": 23,
+    "graded": 23,
+    "adv": 7,
+    "ben": 15,
+    "con": 0,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 95.7
+  },
+  {
+    "sheet": "ILLUSTRATION",
+    "section": "TECH-PRO 9",
+    "track": "Tech-Pro",
+    "teacher": "CELSO G. TORREFRANCA JR.",
+    "enr_t": 24,
+    "graded": 24,
+    "adv": 5,
+    "ben": 17,
+    "con": 2,
+    "dev": 0,
+    "eme": 0,
+    "pass_rate": 100.0
+  },
+  {
+    "sheet": "ILLUSTRATION",
+    "section": "TECH-PRO 10",
+    "track": "Tech-Pro",
+    "teacher": "CELSO G. TORREFRANCA JR.",
+    "enr_t": 18,
+    "graded": 18,
+    "adv": 2,
+    "ben": 11,
+    "con": 4,
+    "dev": 1,
+    "eme": 0,
+    "pass_rate": 94.4
+  }
+];
+
+    // State
+    let selectedCategory = 'ALL';
+    let sortMode = 'default';
+    let displayMode = 'pct'; // 'pct' or 'cnt'
+    let searchQuery = '';
+
+    let proficiencyChart = null;
+    let doughnutChart = null;
+    let encodingChart = null;
+
+    const TIER_COLORS = {
+      adv: '#2563eb', // Blue 600
+      ben: '#10b981', // Emerald 500
+      con: '#f59e0b', // Amber 500
+      dev: '#f97316', // Orange 500
+      eme: '#e11d48'  // Rose 600
+    };
+
+    function getFilteredSubjects() {
+      let list = subjectsData.filter(s => {
+        const matchesCat = selectedCategory === 'ALL' || s.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q || s.learning_area.toLowerCase().includes(q) || s.sheet.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      const copy = [...list];
+      if (sortMode === 'pass_desc') copy.sort((a, b) => b.pass_rate - a.pass_rate);
+      else if (sortMode === 'pass_asc') copy.sort((a, b) => a.pass_rate - b.pass_rate);
+      else if (sortMode === 'adv_desc') copy.sort((a, b) => b.adv_rate - a.adv_rate);
+      else if (sortMode === 'enr_desc') copy.sort((a, b) => b.enr_t - a.enr_t);
+      else if (sortMode === 'enc_asc') copy.sort((a, b) => a.encoding_rate - b.encoding_rate);
+      return copy;
+    }
+
+    function updateKPIs(list) {
+      const totalEnr = list.reduce((acc, s) => acc + s.enr_t, 0);
+      const totalGraded = list.reduce((acc, s) => acc + s.graded, 0);
+      const totalPassed = list.reduce((acc, s) => acc + s.passed, 0);
+      const totalAdv = list.reduce((acc, s) => acc + s.adv, 0);
+      const totalDev = list.reduce((acc, s) => acc + s.dev, 0);
+      const totalEme = list.reduce((acc, s) => acc + s.eme, 0);
+      const totalRisk = totalDev + totalEme;
+
+      const passPct = totalGraded > 0 ? ((totalPassed / totalGraded) * 100).toFixed(2) : '0.00';
+      const advPct = totalGraded > 0 ? ((totalAdv / totalGraded) * 100).toFixed(2) : '0.00';
+      const riskPct = totalGraded > 0 ? ((totalRisk / totalGraded) * 100).toFixed(2) : '0.00';
+      const encPct = totalEnr > 0 ? ((totalGraded / totalEnr) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpiGraded').textContent = totalGraded.toLocaleString();
+      document.getElementById('kpiGradedSub').textContent = `Out of ${totalEnr.toLocaleString()} subject slots (${encPct}% encoded)`;
+
+      document.getElementById('kpiPassRate').textContent = `${passPct}%`;
+      document.getElementById('kpiPassSub').textContent = `${totalPassed.toLocaleString()} learners ≥ 75 grade`;
+
+      document.getElementById('kpiAdvRate').textContent = `${advPct}%`;
+      document.getElementById('kpiAdvSub').textContent = `${totalAdv.toLocaleString()} learners at 90–100`;
+
+      document.getElementById('kpiRiskCount').textContent = totalRisk.toLocaleString();
+      document.getElementById('kpiRiskSub').textContent = `${riskPct}% (${totalDev} Dev, ${totalEme} Eme)`;
+    }
+
+    function isDark() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function renderCharts(list) {
+      const gridColor = isDark() ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
+      const tickColor = isDark() ? '#cbd5e1' : '#475569';
+
+      const labels = list.map(s => s.sheet);
+      const calcVal = (s, key) => {
+        if (displayMode === 'cnt') return s[key];
+        return s.graded > 0 ? Number(((s[key] / s.graded) * 100).toFixed(2)) : 0;
+      };
+
+      // 1. Stacked Horizontal Proficiency Chart
+      const profCtx = document.getElementById('proficiencyChart').getContext('2d');
+      if (proficiencyChart) proficiencyChart.destroy();
+
+      proficiencyChart = new Chart(profCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Advancing (90–100)', data: list.map(s => calcVal(s, 'adv')), backgroundColor: TIER_COLORS.adv, borderRadius: 2 },
+            { label: 'Benchmarking (80–89)', data: list.map(s => calcVal(s, 'ben')), backgroundColor: TIER_COLORS.ben },
+            { label: 'Connecting (75–79)', data: list.map(s => calcVal(s, 'con')), backgroundColor: TIER_COLORS.con },
+            { label: 'Developing (65–74)', data: list.map(s => calcVal(s, 'dev')), backgroundColor: TIER_COLORS.dev },
+            { label: 'Emerging (0–64)', data: list.map(s => calcVal(s, 'eme')), backgroundColor: TIER_COLORS.eme }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              openInspector(list[idx]);
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: tickColor, font: { size: 11, weight: '600' }, boxWidth: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                afterTitle: (items) => {
+                  const s = list[items[0].dataIndex];
+                  return `${s.learning_area} | Pass Rate: ${s.pass_rate}% | Graded: ${s.graded}/${s.enr_t}`;
+                },
+                label: (ctx) => {
+                  const s = list[ctx.dataIndex];
+                  const keys = ['adv', 'ben', 'con', 'dev', 'eme'];
+                  const raw = s[keys[ctx.datasetIndex]];
+                  const pct = s.graded > 0 ? ((raw / s.graded) * 100).toFixed(1) : '0.0';
+                  return ` ${ctx.dataset.label}: ${raw} learners (${pct}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              max: displayMode === 'pct' ? 100 : undefined,
+              grid: { color: gridColor },
+              ticks: {
+                color: tickColor,
+                callback: (v) => displayMode === 'pct' ? v + '%' : v
+              }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: tickColor, font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+
+      // 2. Doughnut Chart
+      const sumAdv = list.reduce((a, b) => a + b.adv, 0);
+      const sumBen = list.reduce((a, b) => a + b.ben, 0);
+      const sumCon = list.reduce((a, b) => a + b.con, 0);
+      const sumDev = list.reduce((a, b) => a + b.dev, 0);
+      const sumEme = list.reduce((a, b) => a + b.eme, 0);
+      const totalG = sumAdv + sumBen + sumCon + sumDev + sumEme;
+
+      const doughCtx = document.getElementById('doughnutChart').getContext('2d');
+      if (doughnutChart) doughnutChart.destroy();
+
+      doughnutChart = new Chart(doughCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Advancing', 'Benchmarking', 'Connecting', 'Developing', 'Emerging'],
+          datasets: [{
+            data: [sumAdv, sumBen, sumCon, sumDev, sumEme],
+            backgroundColor: [TIER_COLORS.adv, TIER_COLORS.ben, TIER_COLORS.con, TIER_COLORS.dev, TIER_COLORS.eme],
+            borderWidth: 2,
+            borderColor: isDark() ? '#0f172a' : '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = ctx.raw;
+                  const pct = totalG > 0 ? ((val / totalG) * 100).toFixed(1) : '0.0';
+                  return ` ${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const tierItems = [
+        { name: 'Advancing (90–100)', val: sumAdv, color: TIER_COLORS.adv },
+        { name: 'Benchmarking (80–89)', val: sumBen, color: TIER_COLORS.ben },
+        { name: 'Connecting (75–79)', val: sumCon, color: TIER_COLORS.con },
+        { name: 'Developing (65–74)', val: sumDev, color: TIER_COLORS.dev },
+        { name: 'Emerging (0–64)', val: sumEme, color: TIER_COLORS.eme }
+      ];
+      document.getElementById('doughnutLegend').innerHTML = tierItems.map(t => {
+        const pct = totalG > 0 ? ((t.val / totalG) * 100).toFixed(1) : '0.0';
+        return `
+          <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1.5 rounded-lg">
+            <span class="flex items-center gap-1.5 truncate">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${t.color}"></span>
+              <span class="truncate text-slate-600 dark:text-slate-300">${t.name.split(' ')[0]}</span>
+            </span>
+            <span class="font-bold text-slate-900 dark:text-white ml-1">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Enrolment vs Graded Count Chart
+      const encCtx = document.getElementById('encodingChart').getContext('2d');
+      if (encodingChart) encodingChart.destroy();
+
+      const gradedColors = list.map(s => {
+        if (s.encoding_rate > 100) return '#9333ea'; // Purple for overage
+        if (s.encoding_rate < 90) return '#f59e0b';  // Amber for gap
+        return '#10b981';                            // Emerald for complete
+      });
+
+      encodingChart = new Chart(encCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Reported Enrolment',
+              data: list.map(s => s.enr_t),
+              backgroundColor: isDark() ? 'rgba(148, 163, 184, 0.35)' : 'rgba(148, 163, 184, 0.5)',
+              borderRadius: 4
+            },
+            {
+              label: 'Graded Student Count',
+              data: list.map(s => s.graded),
+              backgroundColor: gradedColors,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              openInspector(list[elements[0].index]);
+            }
+          },
+          plugins: {
+            legend: {
+              labels: { color: tickColor, font: { size: 11, weight: '600' } }
+            },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const s = list[items[0].dataIndex];
+                  const diff = s.graded - s.enr_t;
+                  const diffStr = diff === 0 ? 'Exact Match (0)' : (diff > 0 ? `+${diff} Overage` : `${diff} Ungraded`);
+                  return `Encoding Rate: ${s.encoding_rate}% (${diffStr})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: tickColor, font: { size: 10, weight: '600' }, maxRotation: 45, minRotation: 30 }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: { color: tickColor }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('matrixBody');
+      tbody.innerHTML = list.map(s => {
+        const passBadge = s.graded === 0
+          ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">No Grades</span>'
+          : s.pass_rate < 75
+            ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">${s.pass_rate.toFixed(2)}%</span>`
+            : s.pass_rate < 90
+              ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">${s.pass_rate.toFixed(2)}%</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${s.pass_rate.toFixed(2)}%</span>`;
+
+        const encBadge = s.encoding_rate > 100
+          ? `<span class="text-purple-600 dark:text-purple-400 font-bold">${s.encoding_rate.toFixed(1)}% ⚠️</span>`
+          : s.encoding_rate < 90
+            ? `<span class="text-amber-600 dark:text-amber-400 font-bold">${s.encoding_rate.toFixed(1)}%</span>`
+            : `<span class="text-slate-700 dark:text-slate-300 font-medium">${s.encoding_rate.toFixed(1)}%</span>`;
+
+        return `
+          <tr data-sheet="${s.sheet}" class="hover:bg-indigo-50/60 dark:hover:bg-slate-800/70 cursor-pointer transition">
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900 dark:text-white">${s.learning_area}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tab: ${s.sheet}</div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${s.category}</span>
+            </td>
+            <td class="py-3 px-3 text-center font-medium">${s.active_secs}</td>
+            <td class="py-3 px-3 text-right font-semibold">${s.enr_t.toLocaleString()} <span class="text-xs font-normal text-slate-400">(${s.enr_m}/${s.enr_f})</span></td>
+            <td class="py-3 px-3 text-right font-bold">${s.graded.toLocaleString()}</td>
+            <td class="py-3 px-3 text-right font-medium text-blue-600 dark:text-blue-400">${s.adv}</td>
+            <td class="py-3 px-3 text-right font-medium text-emerald-600 dark:text-emerald-400">${s.ben}</td>
+            <td class="py-3 px-3 text-right font-medium text-amber-600 dark:text-amber-400">${s.con}</td>
+            <td class="py-3 px-3 text-right font-medium text-orange-600 dark:text-orange-400">${s.dev}</td>
+            <td class="py-3 px-3 text-right font-medium text-rose-600 dark:text-rose-400">${s.eme}</td>
+            <td class="py-3 px-3 text-right">${passBadge}</td>
+            <td class="py-3 px-4 text-right">${encBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const s = subjectsData.find(item => item.sheet === tr.dataset.sheet);
+          if (s) openInspector(s);
+        });
+      });
+    }
+
+    function openInspector(subj) {
+      const secs = sectionsData.filter(sec => sec.sheet === subj.sheet);
+      document.getElementById('drawerBadge').textContent = `${subj.category} • ${subj.active_secs} Active Sections`;
+      document.getElementById('drawerTitle').textContent = subj.learning_area;
+      document.getElementById('drawerSub').textContent = `Worksheet Tab: ${subj.sheet} | Actual Cohort Baseline: 1,180 Learners (Kasaysayan)`;
+
+      // Action flags
+      const flags = [];
+      if (subj.graded === 0) flags.push('🚨 Zero grades have been encoded for this learning area yet.');
+      else if (subj.encoding_rate < 90) flags.push(`⚠️ Encoding Gap: ${subj.enr_t - subj.graded} enrolled learners do not have recorded grades (${subj.encoding_rate}% encoded).`);
+      if (subj.encoding_rate > 100) flags.push(`⚠️ Headcount Overage: Graded count (${subj.graded}) exceeds reported enrolment (${subj.enr_t}) by +${subj.graded - subj.enr_t}.`);
+      if (subj.graded > 0 && subj.pass_rate < 90) flags.push(`🎯 Academic Intervention Needed: ${subj.failed} learners scored below 75 (${subj.dev} Developing, ${subj.eme} Emerging).`);
+      if (flags.length === 0) flags.push('✅ Complete encoding and strong proficiency performance across all active sections.');
+
+      const tierBars = [
+        { label: 'Advancing (90–100)', count: subj.adv, color: 'bg-blue-600' },
+        { label: 'Benchmarking (80–89)', count: subj.ben, color: 'bg-emerald-500' },
+        { label: 'Connecting (75–79)', count: subj.con, color: 'bg-amber-500' },
+        { label: 'Developing (65–74)', count: subj.dev, color: 'bg-orange-500' },
+        { label: 'Emerging (0–64)', count: subj.eme, color: 'bg-rose-600' }
+      ].map(t => {
+        const pct = subj.graded > 0 ? ((t.count / subj.graded) * 100).toFixed(1) : '0.0';
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>${t.label}</span>
+              <span>${t.count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="${t.color} h-full rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const secRows = secs.map(sec => `
+        <tr class="border-b border-slate-100 dark:border-slate-800 text-xs">
+          <td class="py-2 px-2.5 font-bold">${sec.section}</td>
+          <td class="py-2 px-2.5 text-slate-500 dark:text-slate-400 truncate max-w-[130px]" title="${sec.teacher}">${sec.teacher}</td>
+          <td class="py-2 px-2 text-right">${sec.enr_t}</td>
+          <td class="py-2 px-2 text-right font-semibold">${sec.graded}</td>
+          <td class="py-2 px-2 text-right text-blue-600 dark:text-blue-400">${sec.adv}</td>
+          <td class="py-2 px-2 text-right text-emerald-600 dark:text-emerald-400">${sec.ben}</td>
+          <td class="py-2 px-2 text-right text-amber-600 dark:text-amber-400">${sec.con}</td>
+          <td class="py-2 px-2 text-right text-orange-600 dark:text-orange-400">${sec.dev}</td>
+          <td class="py-2 px-2 text-right text-rose-600 dark:text-rose-400">${sec.eme}</td>
+          <td class="py-2 px-2.5 text-right font-bold">${sec.graded > 0 ? sec.pass_rate.toFixed(1) + '%' : '–'}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('drawerContent').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Enrolment</div>
+            <div class="text-lg font-extrabold mt-0.5">${subj.enr_t}</div>
+            <div class="text-[11px] text-slate-500">${subj.enr_m} Male • ${subj.enr_f} Female</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Graded Count</div>
+            <div class="text-lg font-extrabold mt-0.5">${subj.graded}</div>
+            <div class="text-[11px] text-slate-500">${subj.encoding_rate}% of Enrolment</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Pass Rate</div>
+            <div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">${subj.graded > 0 ? subj.pass_rate + '%' : 'N/A'}</div>
+            <div class="text-[11px] text-slate-500">${subj.passed} Passed • ${subj.failed} &lt;75</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">SMEA Automated Action Flags</div>
+          ${flags.map(f => `<p class="text-xs text-slate-700 dark:text-slate-200">${f}</p>`).join('')}
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Proficiency Tier Breakdown</h4>
+          ${tierBars}
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Section-by-Section Breakdown (${secs.length} Sections)</h4>
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800 text-[11px] uppercase text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                  <th class="py-2 px-2.5">Section</th>
+                  <th class="py-2 px-2.5">Teacher</th>
+                  <th class="py-2 px-2 text-right">Enr</th>
+                  <th class="py-2 px-2 text-right">Grd</th>
+                  <th class="py-2 px-2 text-right">Adv</th>
+                  <th class="py-2 px-2 text-right">Ben</th>
+                  <th class="py-2 px-2 text-right">Con</th>
+                  <th class="py-2 px-2 text-right">Dev</th>
+                  <th class="py-2 px-2 text-right">Eme</th>
+                  <th class="py-2 px-2.5 text-right">Pass</th>
+                </tr>
+              </thead>
+              <tbody>${secRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('inspectorDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeInspector() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('inspectorDrawer').classList.add('translate-x-full');
+    }
+
+    function refreshAll() {
+      const list = getFilteredSubjects();
+      updateKPIs(list);
+      renderCharts(list);
+      renderTable(list);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+        btn.className = 'cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-sm transition';
+        refreshAll();
+      });
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      sortMode = e.target.value;
+      refreshAll();
+    });
+
+    document.getElementById('modePctBtn').addEventListener('click', () => {
+      displayMode = 'pct';
+      document.getElementById('modePctBtn').className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition';
+      document.getElementById('modeCntBtn').className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-400 transition';
+      refreshAll();
+    });
+
+    document.getElementById('modeCntBtn').addEventListener('click', () => {
+      displayMode = 'cnt';
+      document.getElementById('modeCntBtn').className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition';
+      document.getElementById('modePctBtn').className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-400 transition';
+      refreshAll();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      refreshAll();
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeInspector);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeInspector);
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const dark = html.classList.contains('dark');
+      document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = dark ? 'Light Mode' : 'Dark Mode';
+      refreshAll();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const list = getFilteredSubjects();
+      const headers = ['Sheet', 'Learning Area', 'Category', 'Active Sections', 'Enrolled Male', 'Enrolled Female', 'Enrolled Total', 'Graded', 'Advancing', 'Benchmarking', 'Connecting', 'Developing', 'Emerging', 'Pass Rate %', 'Encoding Rate %'];
+      const rows = list.map(s => [
+        s.sheet, `"${s.learning_area}"`, s.category, s.active_secs, s.enr_m, s.enr_f, s.enr_t, s.graded, s.adv, s.ben, s.con, s.dev, s.eme, s.pass_rate, s.encoding_rate
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Grade_11_2nd_Term_SMEA_Report_Summary.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial Render
+    refreshAll();
+  </script>
+</body>
+</html>
